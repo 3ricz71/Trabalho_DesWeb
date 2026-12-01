@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: worker
+  main:
+    web-application-type: none      # garante que não sobe servidor web
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: 5672
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASS:guest}
+    listener:
+      simple:
+        prefetch: 1                 # cada Worker segura só 1 pergunta por vez
+        concurrency: 1              # chave gratuita tem limite baixo de req/min
+        max-concurrency: 1
+        # exceção inesperada no listener -> mensagem vai para a DLQ (sem loop de reentrega)
+        default-requeue-rejected: false
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          options:
+            model: ${GEMINI_MODEL:gemini-2.5-flash}   # confira o nome vigente no AI Studio
+            temperature: 0.4
+
+worker:
+  retry:
+    max-attempts: 3
+    backoff-ms: 2000                # espera 2s, depois 4s (backoff * número da tentativa)
