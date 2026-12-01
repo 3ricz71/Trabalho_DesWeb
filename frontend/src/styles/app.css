@@ -1,0 +1,274 @@
+/* ---------- Login ---------- */
+.login {
+  width: 100%;
+  max-width: 440px;
+  margin: 60px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+.login__title {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.login__subtitle {
+  margin: 0 0 24px;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login__input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #444);
+  box-sizing: border-box;
+}
+
+.login__password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login__input--password {
+  padding-right: 48px;
+}
+
+.login__toggle-password {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login__toggle-password:hover {
+  opacity: 1;
+}
+
+.login__button {
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ---------- Tela do chat ---------- */
+.chat {
+  max-width: 650px;
+  width: 100%;
+  height: 100vh;
+  margin: 0 auto;
+  padding: 20px 16px;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.chat-header__titulo {
+  margin: 0;
+}
+
+/* ---------- Lista de mensagens ---------- */
+.message-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: #1e1e1e;
+  color: #f1f1f1;
+  padding: 16px;
+  border-radius: 6px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message-list__vazio {
+  color: #888;
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message--pergunta {
+  background: #2b5278;
+}
+
+.message--resposta {
+  background: #2a2a2a;
+}
+
+.message__texto {
+  margin-top: 6px;
+}
+
+/* ---------- Formulário de envio ---------- */
+.message-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-shrink: 0;
+}
+
+.message-form__input {
+  flex: 1;
+  padding: 10px;
+}
+
+.message-form__botao {
+  padding: 10px 16px;
+}
+
+.circuit-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, #0c192c 0%, #050a14 100%);
+}
+
+.circuit-bg__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.circuit-bg__base path {
+  stroke: rgba(56, 189, 248, 0.16);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-pulse {
+  stroke: #38bdf8;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 120 900;
+  stroke-dashoffset: 1020;
+  animation: circuit-flow 6s linear infinite;
+}
+
+.circuit-pulse--1 { animation-duration: 5.5s; animation-delay: 0s; }
+.circuit-pulse--2 { animation-duration: 7s;   animation-delay: -2s; stroke: #60a5fa; }
+.circuit-pulse--3 { animation-duration: 6.5s; animation-delay: -4s; }
+.circuit-pulse--4 { animation-duration: 6s;   animation-delay: -1.5s; stroke: #0ea5e9; }
+.circuit-pulse--5 { animation-duration: 7.5s; animation-delay: -3.2s; }
+.circuit-pulse--6 { animation-duration: 5.8s; animation-delay: -0.8s; stroke: #60a5fa; }
+.circuit-pulse--7 { animation-duration: 4.8s; animation-delay: -2.5s; }
+.circuit-pulse--8 { animation-duration: 5.2s; animation-delay: -1s; stroke: #0ea5e9; }
+
+.circuit-bg__nodes circle {
+  fill: #071324;
+  stroke: rgba(56, 189, 248, 0.45);
+  stroke-width: 2;
+}
+
+.circuit-bg__nodes .circuit-node--glow {
+  fill: #38bdf8;
+  stroke: #bae6fd;
+  animation: node-pulse 3s ease-in-out infinite;
+}
+
+@keyframes circuit-flow {
+  from {
+    stroke-dashoffset: 1020;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Mantém o conteúdo acima do fundo animado */
+.login,
+.chat-layout {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cartão translúcido para destacar o login sobre o circuito */
+.login {
+  background: rgba(10, 18, 32, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 14px;
+  padding: 32px 28px;
+  color: #f1f5f9;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+#root > :not(.circuit-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.chat__header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat__logout {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f1f5f9;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 6px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.chat__logout:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: rgba(248, 113, 113, 0.8);
+}
