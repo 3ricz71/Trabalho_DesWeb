@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="80085cbb-8a56-4192-9e6a-c6132a8de350" name="Changes" comment="Worker">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/worker/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/worker/src/main/resources/application.yml" afterDir="false" />
-    </list>
+    <list default="true" id="80085cbb-8a56-4192-9e6a-c6132a8de350" name="Changes" comment="Worker" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -83,7 +80,7 @@
       <workItem from="1796056638467" duration="1718000" />
       <workItem from="1796058371850" duration="424000" />
       <workItem from="1796147884156" duration="2731000" />
-      <workItem from="1796151025708" duration="47000" />
+      <workItem from="1796151025708" duration="1133000" />
     </task>
     <task id="LOCAL-00001" summary="Gateway">
       <option name="closed" value="true" />
@@ -109,7 +106,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796150761184</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Worker">
+      <option name="closed" value="true" />
+      <created>1796151078584</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796151078584</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

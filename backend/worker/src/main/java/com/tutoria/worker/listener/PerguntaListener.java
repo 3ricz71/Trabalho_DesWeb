@@ -43,7 +43,7 @@ public class PerguntaListener {
 
         RespostaMessage resposta;
         try {
-            String texto = tutorService.perguntar(pergunta.texto());
+            String texto = tutorService.perguntar(pergunta.userId(), pergunta.texto());
             resposta = new RespostaMessage(pergunta.correlationId(), pergunta.userId(), texto, "OK");
         } catch (LlmIndisponivelException e) {
             // retries esgotados: avisa o usuário em vez de deixá-lo esperando
