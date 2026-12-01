@@ -21,10 +21,12 @@ spring:
         api-key: ${GEMINI_API_KEY}
         chat:
           options:
-            model: ${GEMINI_MODEL:gemini-3.8-flash}   # confira o nome vigente no AI Studio
+            model: ${GEMINI_MODEL:gemini-2.5-flash}   # confira o nome vigente no AI Studio
             temperature: 0.4
 
 worker:
   retry:
     max-attempts: 3
     backoff-ms: 2000                # espera 2s, depois 4s (backoff * número da tentativa)
+  memory:
+    max-messages: 10                # últimas 10 mensagens por usuário (5 trocas de pergunta/resposta)
