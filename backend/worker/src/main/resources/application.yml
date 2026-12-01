@@ -21,7 +21,7 @@ spring:
         api-key: ${GEMINI_API_KEY}
         chat:
           options:
-            model: ${GEMINI_MODEL:gemini-2.5-flash}   # confira o nome vigente no AI Studio
+            model: ${GEMINI_MODEL:gemini-3.8-flash}   # confira o nome vigente no AI Studio
             temperature: 0.4
 
 worker:
