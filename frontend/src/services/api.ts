@@ -14,7 +14,6 @@ export async function registrar(username: string, password: string): Promise<voi
   });
 }
 
-/** Devolve o token, ou null se o login falhar. */
 export async function login(username: string, password: string): Promise<string | null> {
   const res = await fetch('/api/auth/login', {
     method: 'POST',

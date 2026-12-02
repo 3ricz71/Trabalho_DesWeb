@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 interface MessageFormProps {
   onEnviar: (texto: string) => Promise<void>;
@@ -6,6 +6,11 @@ interface MessageFormProps {
 
 export default function MessageForm({ onEnviar }: MessageFormProps) {
   const [pergunta, setPergunta] = useState('');
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -14,12 +19,14 @@ export default function MessageForm({ onEnviar }: MessageFormProps) {
     if (!texto) return;
 
     setPergunta('');
+    inputRef.current?.focus();
     await onEnviar(texto);
   }
 
   return (
     <form className="message-form" onSubmit={handleSubmit}>
       <input
+        ref={inputRef}
         className="message-form__input"
         value={pergunta}
         onChange={(e) => setPergunta(e.target.value)}

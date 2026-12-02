@@ -3,15 +3,19 @@ import { abrirStream } from '../services/api';
 import { lerEventos } from '../utils/sse';
 import type { StreamPayload } from '../types/chat';
 
-/** Mantém a conexão SSE aberta enquanto houver token e devolve o status da conexão. */
-export function useStream(token: string, onPayload: (payload: StreamPayload) => void) {
+export function useStream(
+  token: string,
+  onPayload: (payload: StreamPayload) => void,
+  onNaoAutorizado?: () => void
+) {
   const [status, setStatus] = useState('Desconectado');
 
-  // Guarda o callback mais recente sem precisar reabrir o stream
   const onPayloadRef = useRef(onPayload);
+  const onNaoAutorizadoRef = useRef(onNaoAutorizado);
   useEffect(() => {
     onPayloadRef.current = onPayload;
-  }, [onPayload]);
+    onNaoAutorizadoRef.current = onNaoAutorizado;
+  }, [onPayload, onNaoAutorizado]);
 
   useEffect(() => {
     if (!token) return;
@@ -22,6 +26,12 @@ export function useStream(token: string, onPayload: (payload: StreamPayload) => 
       setStatus('Conectando...');
       try {
         const response = await abrirStream(token, controller.signal);
+
+        if (response.status === 401 || response.status === 403) {
+          setStatus('Sessão expirada');
+          onNaoAutorizadoRef.current?.();
+          return;
+        }
 
         if (!response.ok || !response.body) {
           setStatus(`Erro no stream (${response.status})`);

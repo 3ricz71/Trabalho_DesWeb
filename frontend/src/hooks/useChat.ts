@@ -1,35 +1,54 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { enviarPergunta } from '../services/api';
 import { textoDoPayload } from '../utils/sse';
+import { carregarHistorico, salvarHistorico } from '../utils/historico';
 import { useStream } from './useStream';
 import type { Evento, StreamPayload } from '../types/chat';
 
-/** Estado do chat: lista de mensagens, envio de perguntas e recebimento das respostas via stream. */
-export function useChat(token: string) {
-  const [eventos, setEventos] = useState<Evento[]>([]);
-  const idsEnviadosRef = useRef<Set<string>>(new Set());
+export function useChat(token: string, username: string, onNaoAutorizado?: () => void) {
+  const [inicial] = useState(() => carregarHistorico(username));
+
+  const [eventos, setEventos] = useState<Evento[]>(inicial.eventos);
+  const [pendentes, setPendentes] = useState<string[]>(inicial.pendentes);
+
+
+  const idsEnviadosRef = useRef<Set<string>>(
+    new Set(
+      inicial.eventos
+        .filter((e) => e.tipo === 'pergunta' && typeof e.id === 'string')
+        .map((e) => String(e.id))
+    )
+  );
+
+  useEffect(() => {
+    salvarHistorico(username, { eventos, pendentes });
+  }, [username, eventos, pendentes]);
 
   const receberPayload = useCallback((payload: StreamPayload) => {
     const { correlationId } = payload;
 
-    // Ignora mensagens antigas da fila ou eventos que não pertencem a perguntas desta sessão
     if (!correlationId || !idsEnviadosRef.current.has(correlationId)) return;
 
     const texto = textoDoPayload(payload);
     if (!texto) return;
 
-    setEventos((prev) => [...prev, { id: correlationId, tipo: 'resposta', texto }]);
+    setEventos((prev) =>
+      prev.some((e) => e.tipo === 'resposta' && e.id === correlationId && e.texto === texto)
+        ? prev
+        : [...prev, { id: correlationId, tipo: 'resposta', texto }]
+    );
+    setPendentes((prev) => prev.filter((id) => id !== correlationId));
   }, []);
 
-  const statusStream = useStream(token, receberPayload);
+  const statusStream = useStream(token, receberPayload, onNaoAutorizado);
 
-  // Envia a pergunta (recebe 202 + correlationId)
   const enviar = useCallback(
     async (texto: string) => {
       const { correlationId } = await enviarPergunta(token, texto);
 
       if (correlationId) {
         idsEnviadosRef.current.add(correlationId);
+        setPendentes((prev) => [...prev, correlationId]);
       }
 
       setEventos((prev) => [
@@ -40,5 +59,11 @@ export function useChat(token: string) {
     [token]
   );
 
-  return { eventos, statusStream, enviar };
+  const limpar = useCallback(() => {
+    idsEnviadosRef.current.clear();
+    setEventos([]);
+    setPendentes([]);
+  }, []);
+
+  return { eventos, pendentes, statusStream, enviar, limpar };
 }

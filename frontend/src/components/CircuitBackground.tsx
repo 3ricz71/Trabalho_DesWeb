@@ -23,7 +23,6 @@ export default function CircuitBackground() {
           </radialGradient>
         </defs>
 
-        {/* Trilhas estáticas (base do circuito) */}
         <g className="circuit-bg__base">
           <path d="M 0 120 H 220 L 280 180 H 520 L 580 120 H 860" />
           <path d="M 0 320 H 160 L 210 270 H 420 L 490 340 H 710" />
@@ -37,7 +36,6 @@ export default function CircuitBackground() {
           <path d="M 920 230 V 420 M 850 490 V 680" />
         </g>
 
-        {/* Pulsos azuis animados percorrendo as trilhas */}
         <g className="circuit-bg__pulses" filter="url(#circuit-glow)">
           <path
             className="circuit-pulse circuit-pulse--1"
@@ -73,7 +71,6 @@ export default function CircuitBackground() {
           />
         </g>
 
-        {/* Nós / pontos de solda do circuito */}
         <g className="circuit-bg__nodes">
           <circle cx="280" cy="180" r="4" />
           <circle cx="520" cy="180" r="4" />

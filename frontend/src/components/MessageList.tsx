@@ -1,27 +1,31 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { Fragment, useEffect, useMemo, useRef } from 'react';
 import MessageBubble from './MessageBubble';
 import type { Evento } from '../types/chat';
 
 interface MessageListProps {
   eventos: Evento[];
+  pendentes: string[];
 }
 
-export default function MessageList({ eventos }: MessageListProps) {
+export default function MessageList({ eventos, pendentes }: MessageListProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  // Garante que apenas mensagens válidas com texto sejam exibidas
   const mensagens = useMemo(
     () => eventos.filter((item) => item.texto.trim().length > 0),
     [eventos]
   );
 
-  // Desce o scroll automaticamente sempre que entrar uma nova pergunta ou resposta
+  const totalPerguntas = useMemo(
+    () => mensagens.filter((item) => item.tipo === 'pergunta').length,
+    [mensagens]
+  );
+
   useEffect(() => {
     containerRef.current?.scrollTo({
       top: containerRef.current.scrollHeight,
       behavior: 'smooth',
     });
-  }, [mensagens]);
+  }, [totalPerguntas]);
 
   return (
     <div ref={containerRef} className="message-list">
@@ -29,7 +33,14 @@ export default function MessageList({ eventos }: MessageListProps) {
         <span className="message-list__vazio">Nenhuma mensagem ainda...</span>
       ) : (
         mensagens.map((item, index) => (
-          <MessageBubble key={`${item.id}-${index}`} mensagem={item} />
+          <Fragment key={`${item.id}-${index}`}>
+            <MessageBubble mensagem={item} />
+            {item.tipo === 'pergunta' && pendentes.includes(String(item.id)) && (
+              <div className="message message--aguardando" role="status">
+                Aguardando resposta do tutor...
+              </div>
+            )}
+          </Fragment>
         ))
       )}
     </div>

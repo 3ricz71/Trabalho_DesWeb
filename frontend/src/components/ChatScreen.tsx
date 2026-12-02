@@ -1,4 +1,5 @@
 import { useChat } from '../hooks/useChat';
+import ChatHeader from './ChatHeader';
 import MessageList from './MessageList';
 import MessageForm from './MessageForm';
 
@@ -9,7 +10,13 @@ interface ChatScreenProps {
 }
 
 export default function ChatScreen({ username, token, onLogout }: ChatScreenProps) {
-  const { eventos, statusStream, enviar } = useChat(token);
+  const { eventos, pendentes, statusStream, enviar, limpar } = useChat(token, username, onLogout);
+
+  function handleLimpar() {
+    if (window.confirm('Apagar todo o histórico de mensagens? Essa ação não pode ser desfeita.')) {
+      limpar();
+    }
+  }
 
   return (
     <div className="chat">
@@ -17,14 +24,14 @@ export default function ChatScreen({ username, token, onLogout }: ChatScreenProp
         Sair
       </button>
 
-      <header className="chat__header">
-        <h2>Olá, {username}!</h2>
-        <small>
-          Stream: <strong>{statusStream}</strong>
-        </small>
-      </header>
+      <ChatHeader
+        username={username}
+        statusStream={statusStream}
+        onLimpar={handleLimpar}
+        limparDesabilitado={eventos.length === 0}
+      />
 
-      <MessageList eventos={eventos} />
+      <MessageList eventos={eventos} pendentes={pendentes} />
       <MessageForm onEnviar={enviar} />
     </div>
   );

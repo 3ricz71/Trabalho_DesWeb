@@ -130,6 +130,23 @@
   background: #2a2a2a;
 }
 
+.message--aguardando {
+  background: transparent;
+  border: 1px dashed rgba(56, 189, 248, 0.4);
+  color: #9ca3af;
+  font-style: italic;
+  animation: aguardando-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes aguardando-pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .message__texto {
   margin-top: 6px;
 }
@@ -222,14 +239,12 @@
   }
 }
 
-/* Mantém o conteúdo acima do fundo animado */
 .login,
 .chat-layout {
   position: relative;
   z-index: 1;
 }
 
-/* Cartão translúcido para destacar o login sobre o circuito */
 .login {
   background: rgba(10, 18, 32, 0.78);
   backdrop-filter: blur(8px);
@@ -271,4 +286,24 @@
 .chat__logout:hover {
   background: rgba(239, 68, 68, 0.3);
   border-color: rgba(248, 113, 113, 0.8);
+}
+.chat-header__limpar {
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #f1f5f9;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.chat-header__limpar:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: rgba(125, 211, 252, 0.8);
+}
+
+.chat-header__limpar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }

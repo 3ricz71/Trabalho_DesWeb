@@ -6,11 +6,10 @@ interface LoginFormProps {
 }
 
 export default function LoginForm({ onLogin }: LoginFormProps) {
-  const [username, setUsername] = useState('ana');
-  const [password, setPassword] = useState('123456');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
-  // Login (e registro automático se o usuário ainda não existir)
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -36,6 +35,8 @@ export default function LoginForm({ onLogin }: LoginFormProps) {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="Usuário"
+          autoComplete="username"
+          required
         />
 
         <div className="login__password-wrapper">
@@ -45,6 +46,8 @@ export default function LoginForm({ onLogin }: LoginFormProps) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Senha"
+            autoComplete="current-password"
+            required
           />
           <button
             type="button"

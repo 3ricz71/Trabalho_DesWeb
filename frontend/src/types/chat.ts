@@ -18,3 +18,8 @@ export interface StreamPayload {
   resposta?: string;
   erro?: string;
 }
+
+export interface Sessao {
+  username: string;
+  token: string;
+}

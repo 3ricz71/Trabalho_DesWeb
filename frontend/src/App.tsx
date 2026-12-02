@@ -2,27 +2,31 @@ import { useState } from 'react';
 import LoginForm from './components/LoginForm';
 import ChatScreen from './components/ChatScreen';
 import CircuitBackground from './components/CircuitBackground';
+import { carregarSessao, limparSessao, salvarSessao } from './utils/sessao';
+import type { Sessao } from './types/chat';
 import './styles/app.css';
 
-interface Sessao {
-  username: string;
-  token: string;
-}
-
 export default function App() {
-  const [sessao, setSessao] = useState<Sessao | null>(null);
+  const [sessao, setSessao] = useState<Sessao | null>(() => carregarSessao());
+
+  function entrar(username: string, token: string) {
+    const nova = { username, token };
+    salvarSessao(nova);
+    setSessao(nova);
+  }
+
+  function sair() {
+    limparSessao();
+    setSessao(null);
+  }
 
   return (
     <>
       <CircuitBackground />
       {!sessao ? (
-        <LoginForm onLogin={(username, token) => setSessao({ username, token })} />
+        <LoginForm onLogin={entrar} />
       ) : (
-        <ChatScreen
-          username={sessao.username}
-          token={sessao.token}
-          onLogout={() => setSessao(null)}
-        />
+        <ChatScreen username={sessao.username} token={sessao.token} onLogout={sair} />
       )}
     </>
   );
