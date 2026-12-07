@@ -45,7 +45,7 @@ export default function LoginForm({ onLogin }: LoginFormProps) {
             type={mostrarSenha ? 'text' : 'password'}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Senha"
+            placeholder="Senha: mínimo 6 caracteres"
             autoComplete="current-password"
             required
           />

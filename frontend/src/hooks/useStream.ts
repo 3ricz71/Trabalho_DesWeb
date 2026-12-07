@@ -3,12 +3,15 @@ import { abrirStream } from '../services/api';
 import { lerEventos } from '../utils/sse';
 import type { StreamPayload } from '../types/chat';
 
+const INTERVALO_RECONEXAO_MS = 30 * 60 * 1000;
+
 export function useStream(
   token: string,
   onPayload: (payload: StreamPayload) => void,
   onNaoAutorizado?: () => void
 ) {
   const [status, setStatus] = useState('Desconectado');
+  const [ciclo, setCiclo] = useState(0);
 
   const onPayloadRef = useRef(onPayload);
   const onNaoAutorizadoRef = useRef(onNaoAutorizado);
@@ -16,6 +19,16 @@ export function useStream(
     onPayloadRef.current = onPayload;
     onNaoAutorizadoRef.current = onNaoAutorizado;
   }, [onPayload, onNaoAutorizado]);
+
+  useEffect(() => {
+    if (!token) return;
+
+    const id = setInterval(() => {
+      setCiclo((c) => c + 1);
+    }, INTERVALO_RECONEXAO_MS);
+
+    return () => clearInterval(id);
+  }, [token]);
 
   useEffect(() => {
     if (!token) return;
@@ -51,7 +64,7 @@ export function useStream(
     conectar();
 
     return () => controller.abort();
-  }, [token]);
+  }, [token, ciclo]);
 
   return status;
 }

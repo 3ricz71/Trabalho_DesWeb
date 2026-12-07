@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { enviarPergunta } from '../services/api';
+import { useEffect, useRef, useState } from 'react';
+import { enviarPergunta, ErroHttp } from '../services/api';
 import { textoDoPayload } from '../utils/sse';
 import { carregarHistorico, salvarHistorico } from '../utils/historico';
 import { useStream } from './useStream';
@@ -10,7 +10,7 @@ export function useChat(token: string, username: string, onNaoAutorizado?: () =>
 
   const [eventos, setEventos] = useState<Evento[]>(inicial.eventos);
   const [pendentes, setPendentes] = useState<string[]>(inicial.pendentes);
-
+  const [erroEnvio, setErroEnvio] = useState<string | null>(null);
 
   const idsEnviadosRef = useRef<Set<string>>(
     new Set(
@@ -20,14 +20,17 @@ export function useChat(token: string, username: string, onNaoAutorizado?: () =>
     )
   );
 
+  const enviandoRef = useRef(0);
+
+  const orfasRef = useRef<StreamPayload[]>([]);
+
   useEffect(() => {
     salvarHistorico(username, { eventos, pendentes });
   }, [username, eventos, pendentes]);
 
-  const receberPayload = useCallback((payload: StreamPayload) => {
+  function aplicarResposta(payload: StreamPayload) {
     const { correlationId } = payload;
-
-    if (!correlationId || !idsEnviadosRef.current.has(correlationId)) return;
+    if (!correlationId) return;
 
     const texto = textoDoPayload(payload);
     if (!texto) return;
@@ -38,12 +41,29 @@ export function useChat(token: string, username: string, onNaoAutorizado?: () =>
         : [...prev, { id: correlationId, tipo: 'resposta', texto }]
     );
     setPendentes((prev) => prev.filter((id) => id !== correlationId));
-  }, []);
+  }
+
+  function receberPayload(payload: StreamPayload) {
+    const { correlationId } = payload;
+    if (!correlationId) return;
+
+    if (idsEnviadosRef.current.has(correlationId)) {
+      aplicarResposta(payload);
+      return;
+    }
+
+    if (enviandoRef.current > 0) {
+      orfasRef.current.push(payload);
+    }
+  }
 
   const statusStream = useStream(token, receberPayload, onNaoAutorizado);
 
-  const enviar = useCallback(
-    async (texto: string) => {
+  async function enviar(texto: string): Promise<boolean> {
+    setErroEnvio(null);
+    enviandoRef.current += 1;
+
+    try {
       const { correlationId } = await enviarPergunta(token, texto);
 
       if (correlationId) {
@@ -55,15 +75,38 @@ export function useChat(token: string, username: string, onNaoAutorizado?: () =>
         ...prev,
         { id: correlationId || Date.now(), tipo: 'pergunta', texto },
       ]);
-    },
-    [token]
-  );
 
-  const limpar = useCallback(() => {
+      if (correlationId) {
+        const minhas = orfasRef.current.filter((p) => p.correlationId === correlationId);
+        orfasRef.current = orfasRef.current.filter((p) => p.correlationId !== correlationId);
+        minhas.forEach(aplicarResposta);
+      }
+
+      return true;
+    } catch (err) {
+      console.error(err);
+
+      if (err instanceof ErroHttp && (err.status === 401 || err.status === 403)) {
+        onNaoAutorizado?.();
+      } else {
+        setErroEnvio('Não foi possível enviar a pergunta. Tente novamente.');
+      }
+      return false;
+    } finally {
+      enviandoRef.current -= 1;
+      if (enviandoRef.current === 0) {
+        orfasRef.current = [];
+      }
+    }
+  }
+
+  function limpar() {
     idsEnviadosRef.current.clear();
+    orfasRef.current = [];
     setEventos([]);
     setPendentes([]);
-  }, []);
+    setErroEnvio(null);
+  }
 
-  return { eventos, pendentes, statusStream, enviar, limpar };
+  return { eventos, pendentes, statusStream, erroEnvio, enviar, limpar };
 }

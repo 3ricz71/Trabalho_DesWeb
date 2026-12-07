@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 interface MessageFormProps {
-  onEnviar: (texto: string) => Promise<void>;
+  onEnviar: (texto: string) => Promise<boolean>;
 }
 
 export default function MessageForm({ onEnviar }: MessageFormProps) {
@@ -20,7 +20,11 @@ export default function MessageForm({ onEnviar }: MessageFormProps) {
 
     setPergunta('');
     inputRef.current?.focus();
-    await onEnviar(texto);
+    const enviou = await onEnviar(texto);
+
+    if (!enviou) {
+      setPergunta((atual) => atual || texto);
+    }
   }
 
   return (

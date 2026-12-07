@@ -10,7 +10,11 @@ interface ChatScreenProps {
 }
 
 export default function ChatScreen({ username, token, onLogout }: ChatScreenProps) {
-  const { eventos, pendentes, statusStream, enviar, limpar } = useChat(token, username, onLogout);
+  const { eventos, pendentes, statusStream, erroEnvio, enviar, limpar } = useChat(
+    token,
+    username,
+    onLogout
+  );
 
   function handleLimpar() {
     if (window.confirm('Apagar todo o histórico de mensagens? Essa ação não pode ser desfeita.')) {
@@ -32,6 +36,13 @@ export default function ChatScreen({ username, token, onLogout }: ChatScreenProp
       />
 
       <MessageList eventos={eventos} pendentes={pendentes} />
+
+      {erroEnvio && (
+        <div className="chat__erro" role="alert">
+          {erroEnvio}
+        </div>
+      )}
+
       <MessageForm onEnviar={enviar} />
     </div>
   );

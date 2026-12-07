@@ -151,6 +151,18 @@
   margin-top: 6px;
 }
 
+/* ---------- Erro de envio ---------- */
+.chat__erro {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
 /* ---------- Formulário de envio ---------- */
 .message-form {
   display: flex;

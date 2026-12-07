@@ -5,11 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="80085cbb-8a56-4192-9e6a-c6132a8de350" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/frontend/src.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/ChatScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/ChatScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/MessageList.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/MessageList.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/LoginForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/LoginForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/MessageForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/MessageForm.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/hooks/useChat.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/hooks/useChat.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/main.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/services/api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/services/api.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/styles/app.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/styles/app.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -36,8 +38,8 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/3ricz71/Trabalho_DesWeb.git&quot;,
-    &quot;accountId&quot;: &quot;1d1eb69b-0320-4137-8b60-eba14381a623&quot;
+    &quot;url&quot;: &quot;https://github.com/3ricz71/Trabalho_DesWeb&quot;,
+    &quot;accountId&quot;: &quot;579cef2e-f40d-44b8-9eb7-9b2a4e2e0223&quot;
   }
 }</component>
   <component name="McpProjectServerCommands">
@@ -46,23 +48,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000218511980207" />
-      <entry key="S2" value="1.1215818684265357" />
-      <entry key="S5" value="1.430474594169452" />
-      <entry key="S10" value="1.6561056272959807" />
-      <entry key="S30" value="1.8689429304061551" />
-      <entry key="S60" value="1.9321710843005993" />
-      <entry key="M2" value="1.9654900746774144" />
-      <entry key="M5" value="1.9860504268283126" />
-      <entry key="M10" value="1.9930007184429992" />
-      <entry key="M15" value="1.9953283519658918" />
-      <entry key="M30" value="1.997661441555146" />
-      <entry key="H1" value="1.9988300363701255" />
-      <entry key="H2" value="1.999414846983036" />
-      <entry key="H4" value="1.9997073806784842" />
-      <entry key="D1" value="1.9999512241657627" />
-      <entry key="W1" value="1.999993031878018" />
+      <entry key="MS100" value="1.0000145361023112" />
+      <entry key="MS500" value="1.1114617454365578" />
+      <entry key="S2" value="1.9915605409660722" />
+      <entry key="S5" value="3.139078289055267" />
+      <entry key="S10" value="4.501019998125035" />
+      <entry key="S30" value="6.8095984325800005" />
+      <entry key="S60" value="7.77888817016726" />
+      <entry key="M2" value="8.353831048903867" />
+      <entry key="M5" value="8.732390532438519" />
+      <entry key="M10" value="8.86461903739035" />
+      <entry key="M15" value="8.909391743769383" />
+      <entry key="M30" value="8.954517718120567" />
+      <entry key="H1" value="8.977214129589804" />
+      <entry key="H2" value="8.988595858455628" />
+      <entry key="H4" value="8.994295124640711" />
+      <entry key="D1" value="8.999048797659036" />
+      <entry key="W1" value="8.999864104402304" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -84,23 +86,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8235910172675731" />
-      <entry key="MS500" value="0.9620667080480594" />
-      <entry key="S2" value="1.0989732869865887" />
-      <entry key="S5" value="1.4076360721935188" />
-      <entry key="S10" value="1.6395516566079384" />
-      <entry key="S30" value="1.8617956648350817" />
-      <entry key="S60" value="1.9283543495840947" />
-      <entry key="M2" value="1.9635175645766345" />
-      <entry key="M5" value="1.985245578534794" />
-      <entry key="M10" value="1.9925956152692756" />
-      <entry key="M15" value="1.9950576849760198" />
-      <entry key="M30" value="1.9975258082366205" />
-      <entry key="H1" value="1.9987621446197141" />
-      <entry key="H2" value="1.9993808823181132" />
-      <entry key="H4" value="1.9996903936464758" />
-      <entry key="D1" value="1.9999483923408665" />
-      <entry key="W1" value="1.9999926273156126" />
+      <entry key="MS100" value="1.8843127946012352E-5" />
+      <entry key="MS500" value="0.17841550695537514" />
+      <entry key="S2" value="1.4963151490090012" />
+      <entry key="S5" value="2.896669005535553" />
+      <entry key="S10" value="4.366099947962066" />
+      <entry key="S30" value="6.757927169661375" />
+      <entry key="S60" value="7.751637158765213" />
+      <entry key="M2" value="8.339780606271118" />
+      <entry key="M5" value="8.726657533984985" />
+      <entry key="M10" value="8.861732748247379" />
+      <entry key="M15" value="8.907463076999061" />
+      <entry key="M30" value="8.953551128351599" />
+      <entry key="H1" value="8.97673026694552" />
+      <entry key="H2" value="8.988353784732901" />
+      <entry key="H4" value="8.994174052121451" />
+      <entry key="D1" value="8.999028613948433" />
+      <entry key="W1" value="8.999861220893607" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -111,28 +113,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/super_ericao/Documentos/DesWeb/Trabalho final",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/super_ericao/Documentos/DesWeb/Trabalho final&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="GatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="gateway" />
@@ -161,7 +163,10 @@
       <workItem from="1796058371850" duration="424000" />
       <workItem from="1796147884156" duration="2731000" />
       <workItem from="1796151025708" duration="47000" />
-      <workItem from="1796174847483" duration="1982000" />
+      <workItem from="1796174847483" duration="2648000" />
+      <workItem from="1796214583826" duration="3290000" />
+      <workItem from="1796616165575" duration="1842000" />
+      <workItem from="1796637954217" duration="4855000" />
     </task>
     <task id="LOCAL-00001" summary="Gateway">
       <option name="closed" value="true" />
